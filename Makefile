@@ -29,9 +29,9 @@ LDFLAGS := -s -w -X github.com/justanotherspy/shuck/internal/cli.version=$(VERSI
 # Renovate keeps the annotated pins current (the shared preset's
 # customManagers:makefileVersions reads the `# renovate:` comment above each).
 # renovate: datasource=github-releases depName=golangci/golangci-lint
-GOLANGCI_LINT_VERSION := v2.15.0
+GOLANGCI_LINT_VERSION := v2.16.0
 # renovate: datasource=github-releases depName=goreleaser/goreleaser
-GORELEASER_VERSION    := v2.20.5
+GORELEASER_VERSION    := v2.20.6
 # renovate: datasource=github-releases depName=gotestyourself/gotestsum
 GOTESTSUM_VERSION     := v1.13.0
 GOVULNCHECK_VERSION   := latest
