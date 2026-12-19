@@ -13,7 +13,7 @@
 # ---- build stage ------------------------------------------------------------
 # --platform=$BUILDPLATFORM keeps the toolchain native; we cross-compile to the
 # requested TARGET* below, so no QEMU emulation is needed.
-FROM --platform=$BUILDPLATFORM cgr.dev/chainguard/go:latest@sha256:99b467c26ce5a4fa7c145f2defde3a9438292155b386dfb754fbe553260c3cce AS build
+FROM --platform=$BUILDPLATFORM cgr.dev/chainguard/go:latest@sha256:4e60138b0c4e59cd834f28ddc01f6b5a7c68f99997720da5f88706d37b492a10 AS build
 
 # Run the build as root so the module cache and output path are writable; this
 # stage is discarded and never shipped.
