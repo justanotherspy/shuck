@@ -44,7 +44,7 @@ func Resolve(args []string) (Target, error) {
 		if err != nil {
 			return Target{}, err
 		}
-		pr := args[1] //nolint:gosec // len(args) == 2 in this switch case
+		pr := args[1]
 		n, err := strconv.Atoi(pr)
 		if err != nil {
 			return Target{}, fmt.Errorf("invalid PR number %q", pr)
