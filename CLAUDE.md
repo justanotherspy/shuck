@@ -374,7 +374,7 @@ what changed as events.
   `zizmor.yml` (workflow security), `labeler.yml`, `release-drafter.yml`, and
   Renovate (`renovate.json`, extending the shared `justanotherspy/renovate`
   preset) as the single dependency updater. It covers Go modules, actions,
-  the Dockerfile digests, the plugin-validate npm lockfile, the
+  the Dockerfile digests, the plugin-validate bun.lock, the
   `.github/requirements/*.txt` pip-compile files (`make requirements`
   regenerates them by hand), pre-commit hooks, and every `*_VERSION` pin that
   carries a `# renovate:` comment.

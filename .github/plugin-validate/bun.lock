@@ -1,0 +1,34 @@
+{
+  "lockfileVersion": 2,
+  "configVersion": 1,
+  "workspaces": {
+    "": {
+      "name": "shuck-plugin-validate",
+      "devDependencies": {
+        "@anthropic-ai/claude-code": "2.1.351",
+      },
+    },
+  },
+  "trustedDependencies": [
+    "@anthropic-ai/claude-code",
+  ],
+  "packages": {
+    "@anthropic-ai/claude-code": ["@anthropic-ai/claude-code@2.1.351", "", { "optionalDependencies": { "@anthropic-ai/claude-code-darwin-arm64": "2.1.351", "@anthropic-ai/claude-code-darwin-x64": "2.1.351", "@anthropic-ai/claude-code-linux-arm64": "2.1.351", "@anthropic-ai/claude-code-linux-arm64-musl": "2.1.351", "@anthropic-ai/claude-code-linux-x64": "2.1.351", "@anthropic-ai/claude-code-linux-x64-musl": "2.1.351", "@anthropic-ai/claude-code-win32-arm64": "2.1.351", "@anthropic-ai/claude-code-win32-x64": "2.1.351" }, "hasInstallScript": true, "bin": { "claude": "bin/claude.exe" } }, "sha512-zYExm0jknt9dseKfx9Mt39uy7iZq31lchxP1Vxh4sIk0ZOV0qaCCdqA8UNN9zRZ9NA8YpntVtbevpgMrxbismQ=="],
+
+    "@anthropic-ai/claude-code-darwin-arm64": ["@anthropic-ai/claude-code-darwin-arm64@2.1.351", "", { "os": "darwin", "cpu": "arm64" }, "sha512-SOyMTgtPbr5Ik2nzmWV+c4/ZuI+ijK7I77P0cutKaCesax+3Iz7F5k4TpzRlhZ8osskC/yd5LWZOsesgDBVang=="],
+
+    "@anthropic-ai/claude-code-darwin-x64": ["@anthropic-ai/claude-code-darwin-x64@2.1.351", "", { "os": "darwin", "cpu": "x64" }, "sha512-X3XZKS2ZLl2sfmeivvdtb4NPb8QLRpM2dVCmu5RtX6QdMcuKZoalZuKYP+HkOhcpniVnITYHA+njEaKaoyeJPw=="],
+
+    "@anthropic-ai/claude-code-linux-arm64": ["@anthropic-ai/claude-code-linux-arm64@2.1.351", "", { "os": "linux", "cpu": "arm64", "libc": "glibc" }, "sha512-E0JLEgXPxeqVIukwT7PzRnecYDAErfQ+O8ScNRjJY2FfH4j6b2/b+OaT3vrPasIL6IoX4iWPb79de8OQtZMagQ=="],
+
+    "@anthropic-ai/claude-code-linux-arm64-musl": ["@anthropic-ai/claude-code-linux-arm64-musl@2.1.351", "", { "os": "linux", "cpu": "arm64", "libc": "musl" }, "sha512-2z1sBFO1USyA36pR1GAGLrsJNgvF1P/HKOXdtGlOAN9Rpi5E8WfcTykE0r4mqw1ZBPB/oRkUQ68uTVSFAZjQMw=="],
+
+    "@anthropic-ai/claude-code-linux-x64": ["@anthropic-ai/claude-code-linux-x64@2.1.351", "", { "os": "linux", "cpu": "x64", "libc": "glibc" }, "sha512-/P3ZLAFSDDfeEs2Uo3HSZ/g1RPOdNJ4Jl5n+aGNiFbvDyazzBlUj7AP+CX876oRwCgfTugSvRz5AG74gL7JdYg=="],
+
+    "@anthropic-ai/claude-code-linux-x64-musl": ["@anthropic-ai/claude-code-linux-x64-musl@2.1.351", "", { "os": "linux", "cpu": "x64", "libc": "musl" }, "sha512-VlHvwXLto1URwGNdSME6DkgD4jniLoIT3fURpH+DGWtBXEPNDj8ZVCmget6QGC3J6jEwaE1DqBVfgIWN+zFaDw=="],
+
+    "@anthropic-ai/claude-code-win32-arm64": ["@anthropic-ai/claude-code-win32-arm64@2.1.351", "", { "os": "win32", "cpu": "arm64" }, "sha512-7LClP8W6KnerD6rMMjuXEX4O9UN+vSYXwn2psRtOgL3YGz7eUShd6lSesKbFKk1YZeVAdQypAfcRI80mH68PWQ=="],
+
+    "@anthropic-ai/claude-code-win32-x64": ["@anthropic-ai/claude-code-win32-x64@2.1.351", "", { "os": "win32", "cpu": "x64" }, "sha512-mmG7/OsMRturMyFpJQZ1EcTpXwWSLLoEnFI69XGgtcyR9S9Hl7xsAQwyh7BE1nuYv19BOA2J08o6mIpNm/7QfA=="],
+  }
+}

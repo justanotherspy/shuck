@@ -23,7 +23,7 @@ WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
 
 [ -x "$CLI" ] || {
-  echo "error: $CLI is missing — run: (cd $ROOT/.github/plugin-validate && npm ci)" >&2
+  echo "error: $CLI is missing — run: (cd $ROOT/.github/plugin-validate && bun install --frozen-lockfile)" >&2
   exit 2
 }
 [ -x "$ROOT/bin/shuck" ] || {
