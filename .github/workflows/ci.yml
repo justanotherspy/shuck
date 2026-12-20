@@ -169,32 +169,33 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
-          node-version: "26"
-      # `npm ci` installs from the committed lockfile (integrity-hash pinned;
-      # kept current by Renovate's npm manager).
+          bun-version: "1.5.0"
+      # `bun install --frozen-lockfile` installs from the committed bun.lock
+      # (integrity-hash pinned; kept current by Renovate's bun manager). The
+      # CLI's postinstall is allowed via trustedDependencies in package.json.
       #
       # The claude native binary ships in a platform-specific optionalDependency
-      # (@anthropic-ai/claude-code-linux-x64), and npm swallows optional-dep
-      # install failures silently — `npm ci` can exit 0 with the binary missing.
-      # Verify it actually runs; if not, retry once from a clean slate and fail
-      # loudly with the real install error instead of the wrapper's hint.
+      # (@anthropic-ai/claude-code-linux-x64), and a skipped optional dep does
+      # not fail the install. Verify it actually runs; if not, retry once from
+      # a clean slate and fail loudly with the real install error instead of
+      # the wrapper's hint.
       - name: Install Claude Code CLI
         working-directory: .github/plugin-validate
         run: |
           for attempt in 1 2; do
-            npm ci
+            bun install --frozen-lockfile
             if ./node_modules/.bin/claude --version; then
               exit 0
             fi
-            echo "::warning::claude native binary missing after npm ci (attempt ${attempt}): the platform optionalDependency was silently skipped; retrying with a clean cache"
+            echo "::warning::claude native binary missing after bun install (attempt ${attempt}): the platform optionalDependency was skipped; retrying with a clean cache"
             rm -rf node_modules
-            npm cache clean --force
+            bun pm cache rm
           done
           echo "::error::claude native binary still missing after 2 install attempts; running the postinstall manually to surface the real error"
-          npm ci
-          node ./node_modules/@anthropic-ai/claude-code/install.cjs
+          bun install --frozen-lockfile
+          bun ./node_modules/@anthropic-ai/claude-code/install.cjs
           exit 1
       - name: Validate shuck plugin manifest
         run: ./.github/plugin-validate/node_modules/.bin/claude plugin validate --strict ./plugins/shuck
